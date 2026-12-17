@@ -141,7 +141,7 @@ public class PersistentCacheTest {
         final PersistentCache cache = new LinkValidatorImpl().persistentCache();
         Assertions.assertThat(cache.root())
                 .isEqualTo(Path.of(System.getProperty("user.home"), ".cache", "antorassured", "pages").toAbsolutePath());
-        Assertions.assertThat(cache.expiration()).isEqualTo(Duration.ofHours(36));
+        Assertions.assertThat(cache.expiration()).isEqualTo(Duration.ofHours(60));
         Assertions.assertThat(cache.gcAge()).isEqualTo(Duration.ofDays(180));
         Assertions.assertThat(cache.lockRetryDelay()).isEqualTo(Duration.ofSeconds(1));
         Assertions.assertThat(cache.lockRetries()).isEqualTo(3);
@@ -388,16 +388,16 @@ public class PersistentCacheTest {
         Assertions.assertThat(requests(path)).isEqualTo(1);
 
         /* Just before the expiration */
-        clock.set(NOW.plus(Duration.ofHours(36)));
+        clock.set(NOW.plus(Duration.ofHours(60)));
         validator().validate(req(uri + "#hit-1")).assertValid();
         Assertions.assertThat(requests(path)).isEqualTo(1);
         Assertions.assertThat(metadata(entryDir).getProperty("timestamp")).isEqualTo("2026-11-20T15:29:13Z");
 
         /* Past the expiration */
-        clock.set(NOW.plus(Duration.ofHours(36)).plusSeconds(1));
+        clock.set(NOW.plus(Duration.ofHours(60)).plusSeconds(1));
         validator().validate(req(uri + "#hit-2")).assertValid();
         Assertions.assertThat(requests(path)).isEqualTo(2);
-        Assertions.assertThat(metadata(entryDir).getProperty("timestamp")).isEqualTo("2026-11-22T03:29:14Z");
+        Assertions.assertThat(metadata(entryDir).getProperty("timestamp")).isEqualTo("2026-11-23T03:29:14Z");
         Assertions.assertThat(entryDir.resolve(PersistentCache.BODY_FILE)).hasContent(html(path, 2));
         Assertions.assertThat(logs.messages(Level.FINE)).anyMatch(m -> m.startsWith("Cache entry expired: " + uri));
 
@@ -423,7 +423,7 @@ public class PersistentCacheTest {
         final String uri = baseUri + path;
         validator().validate(req(uri)).assertValid();
 
-        clock.set(NOW.plus(Duration.ofHours(37)));
+        clock.set(NOW.plus(Duration.ofHours(61)));
         final ValidationResult result = validator().validate(req(uri));
         final ValidationResult withoutCache = validator(u -> false).validate(req(baseUri + "/status/503/stale"));
         Assertions.assertThat(result.isInvalid()).isTrue();
