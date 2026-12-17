@@ -100,7 +100,7 @@ The cache is enabled by default.
 |`~/.cache/antorassured/pages`, where `~` is the value of the `user.home` system property
 
 |Expiration: pages fetched longer ago are fetched again
-|36 hours
+|60 hours
 
 |Garbage collection age: pages fetched longer ago are deleted from the cache directory
 |180 days
@@ -128,7 +128,7 @@ The cache works as follows:
 ==== Stale pages
 
 The cache makes the validation faster and less demanding for the remote servers at the cost of working with pages
-that may be up to 36 hours old (or whatever expiration you set):
+that may be up to 60 hours old (or whatever expiration you set):
 
 * A link to a page that was removed from the remote server in the meantime is still reported as valid.
 * A link to a fragment that was added to the remote page in the meantime is still reported as invalid.
