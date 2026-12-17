@@ -88,11 +88,11 @@ public interface LinkValidator {
         static final long RETRY_AFTER_MAX = 120_000L;
 
         /**
-         * The default period for which the entries of the persistent cache are used: 36 hours
+         * The default period for which the entries of the persistent cache are used: 60 hours
          *
          * @since 4.0.0
          */
-        public static final Duration DEFAULT_CACHE_EXPIRATION = Duration.ofHours(36);
+        public static final Duration DEFAULT_CACHE_EXPIRATION = Duration.ofHours(60);
         /**
          * The default age after which the entries of the persistent cache are deleted: 180 days
          *
